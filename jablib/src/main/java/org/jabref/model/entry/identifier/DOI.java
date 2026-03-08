@@ -66,6 +66,7 @@ public class DOI implements Identifier {
             + "[/%:]"                                           // divider
             + "[a-zA-Z0-9]{3,}"                                 // at least 3 characters
             + ")"                                               // end group \1
+            + "(?:[^\\s,]+[^,;(\\.\\s)])?"                      // optional suffix ending without trailing punctuation
             + "\\s*$";                                          // must be the end
     private static final String FIND_SHORT_DOI_EXP = "(?:"          // begin "any one of these" (but not none of those!)
             + "(?:(?:www\\.)?doi\\.org/)"                           // either doi.org
@@ -76,6 +77,7 @@ public class DOI implements Identifier {
             + "10"                                                  // directory indicator
             + "[/%:]"                                               // divider
             + "[a-zA-Z0-9]{3,}"                                     // at least 3 characters
+            + "(?:[^\\s,]+[^,;(\\.\\s)])?"                          // optional suffix ending without trailing punctuation
             + ")";                                                  // end group  \1
 
     private static final String HTTP_EXP = "https?://[^\\s]+?" + DOI_EXP;
@@ -191,18 +193,17 @@ public class DOI implements Identifier {
 
         Matcher matcher = FIND_DOI_PATT.matcher(text);
         if (matcher.find()) {
-            // match only group \1
-            result = Optional.of(new DOI(matcher.group(1)));
+            return Optional.of(new DOI(matcher.group(1)));
         }
 
         matcher = FIND_SHORT_DOI_PATT.matcher(text);
         if (matcher.find()) {
-            result = Optional.of(new DOI(matcher.group(1)));
+            return Optional.of(new DOI(matcher.group(1)));
         }
 
         matcher = FIND_SHORT_DOI_SHORTCUT.matcher(text);
         if (matcher.find()) {
-            result = Optional.of(new DOI(matcher.group(0)));
+            return Optional.of(new DOI(matcher.group(0)));
         }
 
         return result;

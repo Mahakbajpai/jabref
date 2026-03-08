@@ -235,6 +235,16 @@ class DOITest {
                 Arguments.of("10.1006/jmbi.1998.2354", DOI.findInText("other stuff �10.1006/jmbi.1998.2354").get().asString()),
                 Arguments.of("10.1006/jmbi.1998.2354", DOI.findInText("other stuff 10.1006/jmbi.1998.2354�").get().asString()),
                 Arguments.of("10/gf4gqc", DOI.findInText("other stuff �doi�:10�/gf4����gqc�").get().asString())
+,
+                // Trailing formatting characters
+                Arguments.of("10.1109/LED.2024.3424396", DOI.findInText("https://doi.org/10.1109/LED.2024.3424396.").get().asString()),
+                Arguments.of("10.1109/TED.2024.3367314", DOI.findInText("https://doi.org/10.1109/TED.2024.3367314.").get().asString()),
+                Arguments.of("10.1109/JMEMS.2022.3172766", DOI.findInText("https://doi.org/10.1109/JMEMS.2022.3172766.").get().asString()),
+                
+                // doi.org prefix causing issue
+                Arguments.of("10.1063/5.0086978", DOI.findInText("https://doi.org/10.1063/5.0086978").get().asString()),
+                Arguments.of("10.1063/5.0266356", DOI.findInText("https://doi.org/10.1063/5.0266356").get().asString()),
+                Arguments.of("10.1063/1.2168253", DOI.findInText("https://doi.org/10.1063/1.2168253").get().asString())
         );
     }
 
